@@ -1,24 +1,16 @@
 {
   "files": {
-    "main.css": "/kangwa-react-portfolio/static/css/main.77a6b554.css",
-    "main.js": "/kangwa-react-portfolio/static/js/main.d5edc233.js",
-    "static/js/453.4acc1a94.chunk.js": "/kangwa-react-portfolio/static/js/453.4acc1a94.chunk.js",
-    "static/media/supermario.jpg": "/kangwa-react-portfolio/static/media/supermario.04faf2be64dcd83b2766.jpg",
-    "static/media/bg-light.png": "/kangwa-react-portfolio/static/media/bg-light.bac0efb485244a522981.png",
-    "static/media/bg-dark.png": "/kangwa-react-portfolio/static/media/bg-dark.f420c6b8458af72de935.png",
+    "main.css": "/kangwa-react-portfolio/static/css/main.4e868c93.css",
+    "main.js": "/kangwa-react-portfolio/static/js/main.782f03e3.js",
+    "static/js/453.833796c5.chunk.js": "/kangwa-react-portfolio/static/js/453.833796c5.chunk.js",
     "static/media/kangwa.jpeg": "/kangwa-react-portfolio/static/media/kangwa.c81cca44b4457bf55a1a.jpeg",
-    "static/media/LeximapImage.jpg": "/kangwa-react-portfolio/static/media/LeximapImage.8567cb47ba3b39475f1e.jpg",
-    "static/media/airport_picture.jpg": "/kangwa-react-portfolio/static/media/airport_picture.5f1c6531999a59cea794.jpg",
-    "static/media/montecarlo.jpg": "/kangwa-react-portfolio/static/media/montecarlo.8b081f19b3a1e5dd26d4.jpg",
-    "static/media/shutterstock.jpg": "/kangwa-react-portfolio/static/media/shutterstock.d6d36b4d778dc3997b69.jpg",
-    "static/media/spotifythumbnail.jpg": "/kangwa-react-portfolio/static/media/spotifythumbnail.5f19d09fe0d4081dbb42.jpg",
     "index.html": "/kangwa-react-portfolio/index.html",
-    "main.77a6b554.css.map": "/kangwa-react-portfolio/static/css/main.77a6b554.css.map",
-    "main.d5edc233.js.map": "/kangwa-react-portfolio/static/js/main.d5edc233.js.map",
-    "453.4acc1a94.chunk.js.map": "/kangwa-react-portfolio/static/js/453.4acc1a94.chunk.js.map"
+    "main.4e868c93.css.map": "/kangwa-react-portfolio/static/css/main.4e868c93.css.map",
+    "main.782f03e3.js.map": "/kangwa-react-portfolio/static/js/main.782f03e3.js.map",
+    "453.833796c5.chunk.js.map": "/kangwa-react-portfolio/static/js/453.833796c5.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.77a6b554.css",
-    "static/js/main.d5edc233.js"
+    "static/css/main.4e868c93.css",
+    "static/js/main.782f03e3.js"
   ]
 }

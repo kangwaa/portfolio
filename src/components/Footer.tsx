@@ -1,16 +1,33 @@
 import React from "react";
-import GitHubIcon from '@mui/icons-material/GitHub';
-import LinkedInIcon from '@mui/icons-material/LinkedIn';
-import '../assets/styles/Footer.scss'
+import { PROFILE, SocialLink } from "../data/portfolio";
+import { GitHubIcon, LinkedInIcon } from "./Icons";
 
-function Footer() {
+function renderFooterIcon(label: SocialLink["label"]) {
+  if (label === "LinkedIn") {
+    return <LinkedInIcon />;
+  }
+  return <GitHubIcon />;
+}
+
+export function Footer() {
   return (
-    <footer>
-      <div>
-        <a href="https://github.com/kangwaa" target="_blank" rel="noreferrer"><GitHubIcon/></a>
-        <a href="https://www.linkedin.com/in/kangwa-j-f-ng-omalala/" target="_blank" rel="noreferrer"><LinkedInIcon/></a>
+    <footer className="site-footer">
+      <div className="container footer-inner">
+        <div className="footer-links" aria-label="Footer links">
+          {PROFILE.footerLinks.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-link"
+            >
+              {renderFooterIcon(link.label)}
+              <span>{link.label}</span>
+            </a>
+          ))}
+        </div>
       </div>
-      <p>Built by Kangwa Ng'omalala using a template designed by <a href="https://github.com/yujisatojr/react-portfolio-template" target="_blank" rel="noreferrer">Yuji Sato</a> 💜</p>
     </footer>
   );
 }

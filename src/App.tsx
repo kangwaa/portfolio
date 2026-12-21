@@ -1,47 +1,32 @@
-import React, {useState, useEffect} from "react";
-import {
-  Main,
-  Timeline,
-  Expertise,
-  Project,
-  Contact,
- Education,
-  Navigation,
-  Footer,
-  
-} from "./components";
-import FadeIn from './components/FadeIn';
-import './index.scss';
+import React from "react";
+import Header from "./components/Header";
+import Hero from "./components/Hero";
+import FocusAreas from "./components/FocusAreas";
+import SelectedWork from "./components/SelectedWork";
+import Tools from "./components/Tools";
+import Experience from "./components/Experience";
+import Advisory from "./components/Advisory";
+import Footer from "./components/Footer";
+import "./index.scss";
 
 function App() {
-    const [mode, setMode] = useState<string>('dark');
-
-    const handleModeChange = () => {
-        if (mode === 'dark') {
-            setMode('light');
-        } else {
-            setMode('dark');
-        }
-    }
-
-    useEffect(() => {
-        window.scrollTo({top: 0, left: 0, behavior: 'smooth'});
-      }, []);
-
-    return (
-    <div className={`main-container ${mode === 'dark' ? 'dark-mode' : 'light-mode'}`}>
-        <Navigation parentToChild={{mode}} modeChange={handleModeChange}/>
-        <FadeIn transitionDuration={700}>
-            <Main/>
-            <Expertise/>
-            <Timeline/>
-            <Education/>
-            <Project/>
-            <Contact/>
-        </FadeIn>
-        <Footer />
+  return (
+    <div className="page-shell">
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
+      <Header />
+      <main id="main-content">
+        <Hero />
+        <FocusAreas />
+        <SelectedWork />
+        <Tools />
+        <Experience />
+        <Advisory />
+      </main>
+      <Footer />
     </div>
-    );
+  );
 }
 
 export default App;

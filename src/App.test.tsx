@@ -48,13 +48,37 @@ describe("Portfolio page", () => {
       .map((el) => el.textContent);
 
     expect(titles).toEqual([
-      "Secure Fraud Investigation Agent",
+      "Secure Fraud Investigation Workbench",
       "LexiMap: Interactive Vocabulary Graph Builder",
       "K-Means Clustering: A Hands-On Image Compression Example",
     ]);
 
-    expect(screen.getByText("In progress")).toBeInTheDocument();
-    expect(screen.getByText("Live app pending")).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "Personal learning project · Work in progress · Zambia-calibrated synthetic data · Private codebase · Demo available on request"
+      )
+    ).toBeInTheDocument();
+    expect(screen.getByText("System Design & Safeguards")).toBeInTheDocument();
+
+    const spotlightCard = (workSection as HTMLElement).querySelector(".work-spotlight");
+    expect(spotlightCard).not.toBeNull();
+    expect(within(spotlightCard as HTMLElement).queryAllByRole("link")).toHaveLength(0);
+    const spotlightText = (spotlightCard as HTMLElement).textContent || "";
+    [
+      "Current evaluation & red-team results",
+      "0.497",
+      "87%",
+      "3/9",
+      "9/9",
+      "IEEE-CIS",
+      "Kaggle",
+      "client_proxy",
+      "lookup_device",
+      "Streamlit",
+      "Live app pending",
+    ].forEach((removedClaim) => {
+      expect(spotlightText).not.toMatch(new RegExp(removedClaim, "i"));
+    });
     expect(screen.getByRole("link", { name: /Live app/i })).toHaveAttribute(
       "href",
       "https://vocab-builder-prototype.netlify.app/"

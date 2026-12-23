@@ -27,92 +27,34 @@ export function SelectedWork() {
           <article className="surface-card work-spotlight">
             <div className="spotlight-main">
               <div className="work-card-header">
-                <div className="work-badge-row">
-                  <span className={`work-badge work-badge--${featuredItem.accent}`}>
-                    {featuredItem.context}
-                  </span>
-                  {featuredItem.status && (
-                    <span className="work-status-badge">
-                      <span className="work-status-dot" aria-hidden="true" />
-                      {featuredItem.status}
-                    </span>
-                  )}
-                </div>
                 <h3 className="work-title work-title--featured">
                   {featuredItem.title}
                 </h3>
+                {featuredItem.subtitle && (
+                  <p className="work-subtitle">{featuredItem.subtitle}</p>
+                )}
               </div>
 
               <p className="work-description">{featuredItem.description}</p>
-
-              {featuredItem.tools && featuredItem.tools.length > 0 && (
-                <ul className="work-tool-list" aria-label="Tools used">
-                  {featuredItem.tools.map((tool) => (
-                    <li key={tool} className="work-tool-tag">
-                      {tool}
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              <div className="work-actions">
-                {featuredItem.links?.map((link, idx) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`work-link ${
-                      idx === 0
-                        ? `work-link--${featuredItem.accent}`
-                        : "work-link--secondary"
-                    }`}
-                  >
-                    <span>{link.label}</span>
-                    {renderLinkIcon(link.kind)}
-                  </a>
-                ))}
-                {featuredItem.linkPlaceholder && (
-                  <span className="work-link-placeholder">
-                    {featuredItem.linkPlaceholder}
-                  </span>
-                )}
-              </div>
             </div>
 
-            <div className="spotlight-aside">
-              {featuredItem.metrics && featuredItem.metrics.length > 0 && (
+            {featuredItem.safeguards && featuredItem.safeguards.length > 0 && (
+              <div className="spotlight-aside">
                 <div className="aside-block">
                   <p className="aside-label">
-                    {featuredItem.status
-                      ? "Current evaluation & red-team results"
-                      : "Evaluation & red-team results"}
+                    {featuredItem.safeguardsTitle || "System Design & Safeguards"}
                   </p>
-                  <dl className="metrics-stack" aria-label="Evaluation metrics">
-                    {featuredItem.metrics.map((metric) => (
-                      <div key={metric.label} className="metric-row">
-                        <dt className="metric-label">{metric.label}</dt>
-                        <dd className="metric-value">{metric.value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              )}
-
-              {featuredItem.workflowSteps && featuredItem.workflowSteps.length > 0 && (
-                <div className="aside-block aside-block--flow">
-                  <p className="aside-label">Bounded loop</p>
-                  <ol className="workflow-steps">
-                    {featuredItem.workflowSteps.map((step, index) => (
-                      <li key={step} className="workflow-step">
-                        <span className="workflow-index">0{index + 1}</span>
-                        <span>{step}</span>
+                  <ul className="safeguards-list">
+                    {featuredItem.safeguards.map((item) => (
+                      <li key={item.label} className="safeguard-item">
+                        <strong className="safeguard-label">{item.label}:</strong>{" "}
+                        <span className="safeguard-detail">{item.detail}</span>
                       </li>
                     ))}
-                  </ol>
+                  </ul>
                 </div>
-              )}
-            </div>
+              </div>
+            )}
           </article>
         )}
 

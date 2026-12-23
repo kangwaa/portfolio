@@ -16,9 +16,9 @@ export interface ToolGroup {
   tools: string[];
 }
 
-export interface ProjectMetric {
+export interface SafeguardItem {
   label: string;
-  value: string;
+  detail: string;
 }
 
 export interface ProjectLink {
@@ -30,15 +30,14 @@ export interface ProjectLink {
 export interface SelectedWorkItem {
   title: string;
   context: string;
-  status?: string;
+  subtitle?: string;
   accent: "indigo" | "teal" | "amber";
   featured?: boolean;
-  workflowSteps?: string[];
   description: string;
-  metrics?: ProjectMetric[];
+  safeguardsTitle?: string;
+  safeguards?: SafeguardItem[];
   tools?: string[];
   links?: ProjectLink[];
-  linkPlaceholder?: string;
 }
 
 export interface ExperienceItem {
@@ -165,34 +164,37 @@ export const TOOL_GROUPS: ToolGroup[] = [
 
 export const SELECTED_WORK: SelectedWorkItem[] = [
   {
-    title: "Secure Fraud Investigation Agent",
-    context: "Applied system · Detection & bounded LLM agent",
-    status: "In progress",
+    title: "Secure Fraud Investigation Workbench",
+    context: "Personal learning project",
+    subtitle:
+      "Personal learning project · Work in progress · Zambia-calibrated synthetic data · Private codebase · Demo available on request",
     accent: "indigo",
     featured: true,
-    workflowSteps: [
-      "ML detectors flag transactions",
-      "Read-only tool evidence gathering",
-      "Guardrails & red-team checks",
-      "Allow / review / block with human approval",
-    ],
     description:
-      "ML detectors flag transactions; a bounded investigation agent gathers evidence through read-only tools and recommends allow, review, or block, with human approval before any action. Guardrails and red-team evaluation included.",
-    metrics: [
-      { label: "PR-AUC", value: "0.497" },
-      { label: "Precision @ 1% alert budget", value: "87%" },
-      { label: "Attacks blocked", value: "3/9 → 9/9" },
+      "A personal learning system for mobile-money fraud detection and investigation, built on Zambia-calibrated synthetic data. ML detectors flag risky transfers, a case network shows linked wallets, agents, tills and devices, and a read-only investigation agent gathers evidence and recommends allow, review or block for human sign-off.",
+    safeguardsTitle: "System Design & Safeguards",
+    safeguards: [
+      {
+        label: "Chronological ML prioritization",
+        detail:
+          "calibrated tabular and entity-graph detectors trained on step-ordered data without target or future leakage.",
+      },
+      {
+        label: "Strictly prior case network",
+        detail:
+          "interactive wallet, agent, till, and device exploration scoped to transactions strictly before the focal step.",
+      },
+      {
+        label: "Read-only agent guardrails",
+        detail:
+          "five case-bound tools, untrusted-data delimiters around notes and policies, deterministic offline demo isolation vs. private local LLM mode, and advisory human sign-off with zero automated execution.",
+      },
+      {
+        label: "Currently in progress",
+        detail:
+          "API access control, rate limiting, and lightweight packaging for an interview-only hosted demo.",
+      },
     ],
-    tools: [
-      "Python",
-      "scikit-learn",
-      "PyTorch",
-      "FastAPI",
-      "SQLite",
-      "Docker",
-      "LLM agents",
-    ],
-    linkPlaceholder: "Live app pending",
   },
   {
     title: "LexiMap: Interactive Vocabulary Graph Builder",

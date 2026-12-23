@@ -26,32 +26,59 @@ export function SelectedWork() {
         {featuredItem && (
           <article className="surface-card work-spotlight">
             <div className="spotlight-main">
-              <div className="work-card-header">
-                <h3 className="work-title work-title--featured">
-                  {featuredItem.title}
-                </h3>
-                {featuredItem.subtitle && (
-                  <p className="work-subtitle">{featuredItem.subtitle}</p>
-                )}
+              <div className="spotlight-copy">
+                <div className="work-card-header">
+                  <span className={`work-badge work-badge--${featuredItem.accent}`}>
+                    {featuredItem.context}
+                  </span>
+                  <h3 className="work-title work-title--featured">
+                    {featuredItem.title}
+                  </h3>
+                </div>
+
+                <p className="work-description">{featuredItem.description}</p>
               </div>
 
-              <p className="work-description">{featuredItem.description}</p>
-            </div>
-
-            {featuredItem.safeguards && featuredItem.safeguards.length > 0 && (
-              <div className="spotlight-aside">
-                <div className="aside-block">
-                  <p className="aside-label">
-                    {featuredItem.safeguardsTitle || "System Design & Safeguards"}
-                  </p>
-                  <ul className="safeguards-list">
-                    {featuredItem.safeguards.map((item) => (
-                      <li key={item.label} className="safeguard-item">
-                        <strong className="safeguard-label">{item.label}:</strong>{" "}
-                        <span className="safeguard-detail">{item.detail}</span>
+              <div className="work-card-bottom">
+                {featuredItem.tools && featuredItem.tools.length > 0 && (
+                  <ul className="work-tool-list" aria-label="Tools used">
+                    {featuredItem.tools.map((tool) => (
+                      <li key={tool} className="work-tool-tag">
+                        {tool}
                       </li>
                     ))}
                   </ul>
+                )}
+
+                {featuredItem.statusNote && (
+                  <div className="work-actions">
+                    <span className="work-status-pill">
+                      {featuredItem.statusNote}
+                    </span>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {featuredItem.demoVideo && (
+              <div className="spotlight-aside spotlight-aside--video">
+                {featuredItem.demoVideoLabel && (
+                  <p className="aside-label">{featuredItem.demoVideoLabel}</p>
+                )}
+                <div className="demo-video-frame">
+                  <video
+                    className="demo-video"
+                    controls
+                    playsInline
+                    preload="metadata"
+                    aria-label={`${featuredItem.title} demo video`}
+                  >
+                    <source
+                      src={`${process.env.PUBLIC_URL}${featuredItem.demoVideo}`}
+                      type="video/mp4"
+                    />
+                    Your browser does not support embedded video playback.
+                  </video>
                 </div>
               </div>
             )}

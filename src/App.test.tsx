@@ -54,17 +54,22 @@ describe("Portfolio page", () => {
     ]);
 
     expect(
-      screen.getByText(
-        "Personal learning project · Work in progress · Zambia-calibrated synthetic data · Private codebase · Demo available on request"
-      )
+      screen.getByText("Curiosity Project · Work in progress")
     ).toBeInTheDocument();
-    expect(screen.getByText("System Design & Safeguards")).toBeInTheDocument();
+    expect(
+      screen.getByText("Full demo available on request")
+    ).toBeInTheDocument();
 
     const spotlightCard = (workSection as HTMLElement).querySelector(".work-spotlight");
     expect(spotlightCard).not.toBeNull();
     expect(within(spotlightCard as HTMLElement).queryAllByRole("link")).toHaveLength(0);
+    const videoEl = (spotlightCard as HTMLElement).querySelector("video");
+    expect(videoEl).not.toBeNull();
+    const sourceEl = (spotlightCard as HTMLElement).querySelector("video source");
+    expect(sourceEl).toHaveAttribute("src", "/fraud_detection_demo.mp4");
     const spotlightText = (spotlightCard as HTMLElement).textContent || "";
     [
+      "System Design & Safeguards",
       "Current evaluation & red-team results",
       "0.497",
       "87%",

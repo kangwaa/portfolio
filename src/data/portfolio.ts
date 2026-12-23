@@ -16,11 +16,6 @@ export interface ToolGroup {
   tools: string[];
 }
 
-export interface SafeguardItem {
-  label: string;
-  detail: string;
-}
-
 export interface ProjectLink {
   label: string;
   href: string;
@@ -30,12 +25,12 @@ export interface ProjectLink {
 export interface SelectedWorkItem {
   title: string;
   context: string;
-  subtitle?: string;
   accent: "indigo" | "teal" | "amber";
   featured?: boolean;
   description: string;
-  safeguardsTitle?: string;
-  safeguards?: SafeguardItem[];
+  demoVideo?: string;
+  demoVideoLabel?: string;
+  statusNote?: string;
   tools?: string[];
   links?: ProjectLink[];
 }
@@ -132,18 +127,20 @@ export const TOOL_GROUPS: ToolGroup[] = [
   {
     category: "Data & Analytics",
     accent: "amber",
-    tools: ["SQL", "Presto SQL", "pandas", "NumPy", "Power BI", "Alteryx"],
+    tools: ["Python", "SQL", "pandas", "NumPy"],
   },
   {
     category: "ML & AI",
     accent: "indigo",
     tools: [
-      "Python",
       "scikit-learn",
       "PyTorch",
       "NetworkX",
+      "Hugging Face models",
       "NLTK",
-      "Hugging Face Models",
+      "RAG",
+      "LLM agents",
+      "Ollama",
     ],
   },
   {
@@ -151,13 +148,12 @@ export const TOOL_GROUPS: ToolGroup[] = [
     accent: "teal",
     tools: [
       "FastAPI",
-      "Pydantic",
       "SQLite",
       "Docker",
-      "Git/GitHub",
-      "CI/CD",
+      "GitHub Actions",
       "React",
-      "D3",
+      "D3.js",
+      "pytest",
     ],
   },
 ];
@@ -165,36 +161,27 @@ export const TOOL_GROUPS: ToolGroup[] = [
 export const SELECTED_WORK: SelectedWorkItem[] = [
   {
     title: "Secure Fraud Investigation Workbench",
-    context: "Personal learning project",
-    subtitle:
-      "Personal learning project · Work in progress · Zambia-calibrated synthetic data · Private codebase · Demo available on request",
+    context: "Curiosity Project · Work in progress",
     accent: "indigo",
     featured: true,
     description:
       "A personal learning system for mobile-money fraud detection and investigation, built on Zambia-calibrated synthetic data. ML detectors flag risky transfers, a case network shows linked wallets, agents, tills and devices, and a read-only investigation agent gathers evidence and recommends allow, review or block for human sign-off.",
-    safeguardsTitle: "System Design & Safeguards",
-    safeguards: [
-      {
-        label: "Chronological ML prioritization",
-        detail:
-          "calibrated tabular and entity-graph detectors trained on step-ordered data without target or future leakage.",
-      },
-      {
-        label: "Strictly prior case network",
-        detail:
-          "interactive wallet, agent, till, and device exploration scoped to transactions strictly before the focal step.",
-      },
-      {
-        label: "Read-only agent guardrails",
-        detail:
-          "five case-bound tools, untrusted-data delimiters around notes and policies, deterministic offline demo isolation vs. private local LLM mode, and advisory human sign-off with zero automated execution.",
-      },
-      {
-        label: "Currently in progress",
-        detail:
-          "API access control, rate limiting, and lightweight packaging for an interview-only hosted demo.",
-      },
+    demoVideo: "/fraud_detection_demo.mp4",
+    demoVideoLabel: "Demo preview",
+    tools: [
+      "Python",
+      "scikit-learn",
+      "PyTorch",
+      "NetworkX",
+      "FastAPI",
+      "SQLite",
+      "RAG",
+      "LLM agents",
+      "Ollama",
+      "Docker",
+      "pytest",
     ],
+    statusNote: "Full demo available on request",
   },
   {
     title: "LexiMap: Interactive Vocabulary Graph Builder",
@@ -202,7 +189,16 @@ export const SELECTED_WORK: SelectedWorkItem[] = [
     accent: "teal",
     description:
       "Georgia Tech CSE-6242 team project. I built the ingestion and ML pipeline: multilingual corpora, word embeddings, cosine-similarity semantic links, and bigram collocation scoring across English, French, Spanish, and Portuguese. I built and maintain this standalone hosted edition.",
-    tools: ["Python", "NLTK", "Hugging Face Models", "D3"],
+    tools: [
+      "Python",
+      "pandas",
+      "NumPy",
+      "Hugging Face models",
+      "NLTK",
+      "NetworkX",
+      "React",
+      "D3.js",
+    ],
     links: [
       {
         label: "Live app",
